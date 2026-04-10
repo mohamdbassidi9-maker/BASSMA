@@ -1,46 +1,50 @@
- // Questions array (multi questions)
-    const questions = [
-      "Do you like me ? 😊",
-      "Can I text you everyday? 📱",
-      "Will you go on a coffee date with me? ☕",
-      "Will you be my girlfriend? 💖"
-    ];
+const questions = [
+  "Do you like me ? 😊",
+  "Can I text you everyday? 📱",
+  "Will you go on a coffee date with me? ☕",
+  "Will you be my girlfriend? 💖"
+];
 
-    let index = 0;
+let index = 0;
 
-    // DOM elements
-    const question = document.querySelector('#question');
-    const yesBtn = document.querySelector('#yesBtn');
-    const noBtn = document.querySelector('#noBtn');
-    const result = document.querySelector('#result');
+const question = document.querySelector('#question');
+const yesBtn = document.querySelector('#yesBtn');
+const noBtn = document.querySelector('#noBtn');
+const result = document.querySelector('#result');
 
-    // Initial question
+question.innerText = questions[index];
+
+// YES BUTTON
+yesBtn.addEventListener('click', () => {
+  index++;
+
+  if (index < questions.length) {
     question.innerText = questions[index];
+  } else {
+    question.classList.add('hidden');
+    yesBtn.classList.add('hidden');
+    noBtn.classList.add('hidden');
+    result.classList.remove('hidden');
+    result.innerText = "I knew it 😍 Thanks for coming into my life 💖";
+  }
+});
 
-    // Yes button logic
-    yesBtn.addEventListener('click', function () {
-      index++;
+// FUNCTION TO MOVE BUTTON RANDOMLY
+function moveButton() {
+  const container = noBtn.parentElement;
 
-      if (index < questions.length) {
-        question.innerText = questions[index];
-      } else {
-        question.classList.add('hidden');
-        yesBtn.classList.add('hidden');
-        noBtn.classList.add('hidden');
-        result.classList.remove('hidden');
-        result.innerText = "I Knew It , Thanks to Come in my life 💃💖";
-      }
-    });
+  const maxX = container.clientWidth - noBtn.offsetWidth;
+  const maxY = container.clientHeight - noBtn.offsetHeight;
 
-    // No button escape 😄
-    noBtn.addEventListener('mouseover', function () {
-      const x = Math.floor(Math.random() * 200) - 100;
-      const y = Math.floor(Math.random() * 200) - 100;
-      noBtn.style.transform = `translate(${x}px, ${y}px)`;
-    });
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
 
-    new TypeIt("#simpleUsage", {
-        strings: "Hi BASSMA 😊.",
-        speed: 50,
-        waitUntilVisible: true,
-    }).go();
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// CLICK (PC)
+noBtn.addEventListener('click', moveButton);
+
+// TOUCH (PHONE)
+noBtn.addEventListener('touchstart', moveButton); 
