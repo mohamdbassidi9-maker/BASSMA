@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>From Basma to Mohamed ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:white;
+color:#202124;
+}
+
+/* LOGO STYLE */
+.logo{
+font-size:40px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.logo span:nth-child(1){color:#4285F4;}
+.logo span:nth-child(2){color:#EA4335;}
+.logo span:nth-child(3){color:#FBBC05;}
+.logo span:nth-child(4){color:#4285F4;}
+.logo span:nth-child(5){color:#34A853;}
+.logo span:nth-child(6){color:#EA4335;}
+
+/* QUESTION BOX */
+.box{
+width:90%;
+max-width:500px;
+text-align:center;
+}
+
+.question{
+font-size:22px;
+margin-bottom:20px;
+}
+
+/* BUTTONS */
+.buttons{
+display:flex;
+justify-content:center;
+gap:10px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+border-radius:20px;
+border:1px solid #ccc;
+background:#f8f9fa;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#e8eaed;
+}
+
+.yes{
+border-color:#4285F4;
+}
+
+.no{
+position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo">
+<span>L</span><span>o</span><span>v</span><span>e</span><span>e</span><span>e</span>
+</div>
+
+<div class="box">
+<div class="question" id="q"></div>
+
+<div class="buttons">
+<button class="yes" id="yes">Yes 💖</button>
+<button class="no" id="no">No 💔</button>
+</div>
+</div>
+
+<script>
+const questions=[
+"Do you love me? 💖",
+"Will you stay with me forever? 🥺",
+"Am I your favorite person? 😍",
+"Do I make you happy? 😊",
+"Will you keep loving me? ❤️",
+"Are we meant to be? 💞"
+];
+
+let i=0;
+
+const q=document.getElementById("q");
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+
+q.textContent=questions[i];
+
+yes.onclick=()=>{
+i++;
+if(i<questions.length){
+q.textContent=questions[i];
+}else{
+q.innerHTML="❤️ I love you Basma ❤️";
+document.querySelector(".buttons").style.display="none";
+}
+};
+
+// زر No كيهرب 😂
+function moveNo(){
+no.style.top=Math.random()*window.innerHeight+"px";
+no.style.left=Math.random()*window.innerWidth+"px";
+}
+
+no.onmouseover=moveNo;
+no.onclick=moveNo;
+</script>
+
+</body>
+</html>
